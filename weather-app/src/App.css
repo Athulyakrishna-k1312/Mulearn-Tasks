@@ -1,0 +1,158 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  color: white;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.weather-container {
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+}
+
+.weather-container > h1 {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  margin-bottom: 30px;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  max-width: 550px;
+  margin: 0 auto 30px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
+  min-width: 0;
+}
+
+.search-box button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #082f49;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background: #0ea5e9;
+}
+
+.weather-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.weather-card > h2 {
+  font-size: 28px;
+}
+
+.weather-icon {
+  font-size: 65px;
+  margin: 10px 0;
+}
+
+.temperature {
+  font-size: 55px;
+}
+
+.condition {
+  color: #cbd5e1;
+  margin: 8px 0 25px;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 25px;
+}
+
+.weather-details span {
+  font-size: 25px;
+}
+
+.weather-details p {
+  color: #cbd5e1;
+  margin: 8px 0;
+}
+
+.forecast-title {
+  margin: 30px 0 20px;
+}
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.forecast-item {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 15px;
+  padding: 18px 8px;
+}
+
+.forecast-item span {
+  display: block;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.forecast-item p {
+  color: #cbd5e1;
+}
+
+@media (max-width: 600px) {
+  .weather-container > h1 {
+    font-size: 30px;
+  }
+
+  .weather-card {
+    padding: 20px 12px;
+  }
+
+  .weather-details {
+    gap: 5px;
+  }
+
+  .weather-details p {
+    font-size: 12px;
+  }
+
+  .forecast {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
