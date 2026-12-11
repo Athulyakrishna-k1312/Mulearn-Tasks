@@ -1,20 +1,159 @@
 
-const audio = new Audio();
 
 const songs = [
     {
-        name: "Song One",
-        artist: "Artist One",
-        src: "YOUR_AUDIO_URL_1"
+        name: "SoundHelix Song 1",
+        artist: "T. Schürger",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
     },
     {
-        name: "Song Two",
-        artist: "Artist Two",
-        src: "YOUR_AUDIO_URL_2"
+        name: "SoundHelix Song 2",
+        artist: "T. Schürger",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
     },
     {
-        name: "Song Three",
-        artist: "Artist Three",
-        src: "YOUR_AUDIO_URL_3"
+        name: "SoundHelix Song 3",
+        artist: "T. Schürger",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+    },
+    {
+        name: "SoundHelix Song 4",
+        artist: "T. Schürger",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+    },
+    {
+        name: "SoundHelix Song 5",
+        artist: "T. Schürger",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
     }
 ];
+
+const audio = new Audio();
+
+let currentSong = 0;
+let isPlaying = false;
+
+// Get HTML elements
+const songName = document.getElementById("song-name");
+const artistName = document.getElementById("artist-name");
+
+const playBtn = document.getElementById("play");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+
+const progress = document.getElementById("progress");
+const currentTime = document.getElementById("current-time");
+const duration = document.getElementById("duration");
+
+const volume = document.getElementById("volume");
+
+// Load song
+function loadSong(index) {
+    audio.src = songs[index].src;
+
+    songName.textContent = songs[index].name;
+    artistName.textContent = songs[index].artist;
+
+    progress.value = 0;
+    currentTime.textContent = "0:00";
+    duration.textContent = "0:00";
+}
+
+// Play song
+function playSong() {
+    audio.play()
+        .then(() => {
+            isPlaying = true;
+            playBtn.textContent = "⏸";
+        })
+        .catch((error) => {
+            console.log("Unable to play audio:", error);
+        });
+}
+
+// Pause song
+function pauseSong() {
+    audio.pause();
+    isPlaying = false;
+    playBtn.textContent = "▶";
+}
+
+// Play/Pause button
+playBtn.addEventListener("click", () => {
+    if (isPlaying) {
+        pauseSong();
+    } else {
+        playSong();
+    }
+});
+
+// Next song
+function nextSong() {
+    currentSong++;
+
+    if (currentSong >= songs.length) {
+        currentSong = 0;
+    }
+
+    loadSong(currentSong);
+    playSong();
+}
+
+// Previous song
+function prevSong() {
+    currentSong--;
+
+    if (currentSong < 0) {
+        currentSong = songs.length - 1;
+    }
+
+    loadSong(currentSong);
+    playSong();
+}
+
+nextBtn.addEventListener("click", nextSong);
+prevBtn.addEventListener("click", prevSong);
+
+// Format time
+function formatTime(time) {
+    if (!Number.isFinite(time)) {
+        return "0:00";
+    }
+
+    let minutes = Math.floor(time / 60);
+    let seconds = Math.floor(time % 60);
+
+    return minutes + ":" + String(seconds).padStart(2, "0");
+}
+
+// Update duration
+audio.addEventListener("loadedmetadata", () => {
+    duration.textContent = formatTime(audio.duration);
+});
+
+// Update progress
+audio.addEventListener("timeupdate", () => {
+    if (audio.duration) {
+        progress.value = (audio.currentTime / audio.duration) * 100;
+
+        currentTime.textContent = formatTime(audio.currentTime);
+    }
+});
+
+// Seek song
+progress.addEventListener("input", () => {
+    if (audio.duration) {
+        audio.currentTime = (progress.value / 100) * audio.duration;
+    }
+});
+
+// Volume control
+volume.addEventListener("input", () => {
+    audio.volume = volume.value;
+});
+
+// Automatically play next song
+audio.addEventListener("ended", nextSong);
+
+// Load first song
+loadSong(currentSong);
