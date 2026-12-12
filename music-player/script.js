@@ -3,27 +3,32 @@ const songs = [
     {
         name: "SoundHelix Song 1",
         artist: "T. Schürger",
-        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500"
     },
     {
         name: "SoundHelix Song 2",
         artist: "T. Schürger",
-        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+        image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=500"
     },
     {
         name: "SoundHelix Song 3",
         artist: "T. Schürger",
-        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+        image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500"
     },
     {
         name: "SoundHelix Song 4",
         artist: "T. Schürger",
-        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+        image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500"
     },
     {
         name: "SoundHelix Song 5",
         artist: "T. Schürger",
-        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+        image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=500"
     }
 ];
 
@@ -35,6 +40,7 @@ let isPlaying = false;
 // HTML elements
 const songName = document.getElementById("song-name");
 const artistName = document.getElementById("artist-name");
+const albumImage = document.getElementById("album-image");
 
 const playBtn = document.getElementById("play");
 const prevBtn = document.getElementById("prev");
@@ -54,6 +60,8 @@ function loadSong(index) {
 
     songName.textContent = songs[index].name;
     artistName.textContent = songs[index].artist;
+
+    albumImage.src = songs[index].image;
 
     progress.value = 0;
     currentTime.textContent = "0:00";
@@ -77,10 +85,14 @@ function displayPlaylist() {
             item.classList.add("active");
         }
 
-        item.innerHTML = `
-            <strong>${song.name}</strong>
-            <p>${song.artist}</p>
-        `;
+        const title = document.createElement("strong");
+        title.textContent = song.name;
+
+        const artist = document.createElement("p");
+        artist.textContent = song.artist;
+
+        item.appendChild(title);
+        item.appendChild(artist);
 
         item.addEventListener("click", () => {
 
@@ -108,6 +120,9 @@ function playSong() {
 
         })
         .catch((error) => {
+
+            isPlaying = false;
+            playBtn.textContent = "▶";
 
             console.log("Unable to play audio:", error);
 
@@ -219,6 +234,13 @@ volume.addEventListener("input", () => {
 
 // Automatically play next song
 audio.addEventListener("ended", nextSong);
+
+// Handle audio errors
+audio.addEventListener("error", () => {
+
+    console.log("Audio file could not be loaded.");
+
+});
 
 // Load first song
 loadSong(currentSong);
