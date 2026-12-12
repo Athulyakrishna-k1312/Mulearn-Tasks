@@ -1,5 +1,4 @@
 
-
 const songs = [
     {
         name: "SoundHelix Song 1",
@@ -33,7 +32,7 @@ const audio = new Audio();
 let currentSong = 0;
 let isPlaying = false;
 
-// Get HTML elements
+// HTML elements
 const songName = document.getElementById("song-name");
 const artistName = document.getElementById("artist-name");
 
@@ -46,11 +45,11 @@ const currentTime = document.getElementById("current-time");
 const duration = document.getElementById("duration");
 
 const volume = document.getElementById("volume");
-
 const playlist = document.getElementById("playlist");
 
 // Load song
 function loadSong(index) {
+
     audio.src = songs[index].src;
 
     songName.textContent = songs[index].name;
@@ -59,12 +58,17 @@ function loadSong(index) {
     progress.value = 0;
     currentTime.textContent = "0:00";
     duration.textContent = "0:00";
+
+    displayPlaylist();
 }
 
+// Display playlist
 function displayPlaylist() {
+
     playlist.innerHTML = "";
 
     songs.forEach((song, index) => {
+
         const item = document.createElement("div");
 
         item.classList.add("playlist-item");
@@ -79,46 +83,61 @@ function displayPlaylist() {
         `;
 
         item.addEventListener("click", () => {
+
             currentSong = index;
+
             loadSong(currentSong);
-            displayPlaylist();
+
             playSong();
+
         });
 
         playlist.appendChild(item);
+
     });
 }
 
 // Play song
 function playSong() {
+
     audio.play()
         .then(() => {
+
             isPlaying = true;
             playBtn.textContent = "⏸";
+
         })
         .catch((error) => {
+
             console.log("Unable to play audio:", error);
+
         });
 }
 
 // Pause song
 function pauseSong() {
+
     audio.pause();
+
     isPlaying = false;
+
     playBtn.textContent = "▶";
 }
 
-// Play/Pause button
+// Play / Pause
 playBtn.addEventListener("click", () => {
+
     if (isPlaying) {
         pauseSong();
     } else {
         playSong();
     }
+
 });
 
 // Next song
 function nextSong() {
+
     currentSong++;
 
     if (currentSong >= songs.length) {
@@ -126,11 +145,13 @@ function nextSong() {
     }
 
     loadSong(currentSong);
+
     playSong();
 }
 
 // Previous song
 function prevSong() {
+
     currentSong--;
 
     if (currentSong < 0) {
@@ -138,6 +159,7 @@ function prevSong() {
     }
 
     loadSong(currentSong);
+
     playSong();
 }
 
@@ -146,6 +168,7 @@ prevBtn.addEventListener("click", prevSong);
 
 // Format time
 function formatTime(time) {
+
     if (!Number.isFinite(time)) {
         return "0:00";
     }
@@ -158,28 +181,40 @@ function formatTime(time) {
 
 // Update duration
 audio.addEventListener("loadedmetadata", () => {
+
     duration.textContent = formatTime(audio.duration);
+
 });
 
 // Update progress
 audio.addEventListener("timeupdate", () => {
+
     if (audio.duration) {
+
         progress.value = (audio.currentTime / audio.duration) * 100;
 
         currentTime.textContent = formatTime(audio.currentTime);
+
     }
+
 });
 
 // Seek song
 progress.addEventListener("input", () => {
+
     if (audio.duration) {
+
         audio.currentTime = (progress.value / 100) * audio.duration;
+
     }
+
 });
 
 // Volume control
 volume.addEventListener("input", () => {
-    audio.volume = volume.value;
+
+    audio.volume = Number(volume.value);
+
 });
 
 // Automatically play next song
