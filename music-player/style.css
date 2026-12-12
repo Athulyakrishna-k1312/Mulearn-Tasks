@@ -7,7 +7,7 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #141421;
+    background: linear-gradient(135deg, #141421, #302044);
     color: white;
     min-height: 100vh;
     display: flex;
@@ -18,12 +18,12 @@ body {
 
 .player {
     background: #242438;
-    width: 350px;
+    width: 380px;
     max-width: 100%;
     padding: 30px;
-    border-radius: 20px;
+    border-radius: 22px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.5);
 }
 
 h1 {
@@ -32,15 +32,19 @@ h1 {
 }
 
 .album-art {
-    width: 180px;
-    height: 180px;
-    background: linear-gradient(135deg, #8e44ad, #3498db);
-    border-radius: 15px;
+    width: 200px;
+    height: 200px;
     margin: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 65px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #8e44ad, #3498db);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 h2 {
@@ -81,6 +85,11 @@ button {
     color: white;
     font-size: 25px;
     cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.15);
 }
 
 #play {
@@ -88,6 +97,10 @@ button {
     width: 55px;
     height: 55px;
     border-radius: 50%;
+}
+
+#play:hover {
+    background: #a855f7;
 }
 
 .volume-container {
@@ -114,24 +127,37 @@ button {
 }
 
 .playlist-item {
-    padding: 12px;
-    margin-bottom: 8px;
+    padding: 13px;
+    margin-bottom: 9px;
     background: #303047;
-    border-radius: 8px;
+    border-radius: 9px;
     cursor: pointer;
     transition: 0.3s;
 }
 
 .playlist-item:hover {
     background: #484866;
+    transform: translateX(4px);
 }
 
 .playlist-item.active {
     background: #713c91;
+    border-left: 4px solid #c084fc;
 }
 
 .playlist-item p {
     color: #bbb;
     font-size: 12px;
     margin-top: 5px;
+}
+
+@media (max-width: 450px) {
+    .player {
+        padding: 22px;
+    }
+
+    .album-art {
+        width: 170px;
+        height: 170px;
+    }
 }
