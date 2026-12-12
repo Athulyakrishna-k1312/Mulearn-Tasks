@@ -47,6 +47,8 @@ const duration = document.getElementById("duration");
 
 const volume = document.getElementById("volume");
 
+const playlist = document.getElementById("playlist");
+
 // Load song
 function loadSong(index) {
     audio.src = songs[index].src;
@@ -57,6 +59,34 @@ function loadSong(index) {
     progress.value = 0;
     currentTime.textContent = "0:00";
     duration.textContent = "0:00";
+}
+
+function displayPlaylist() {
+    playlist.innerHTML = "";
+
+    songs.forEach((song, index) => {
+        const item = document.createElement("div");
+
+        item.classList.add("playlist-item");
+
+        if (index === currentSong) {
+            item.classList.add("active");
+        }
+
+        item.innerHTML = `
+            <strong>${song.name}</strong>
+            <p>${song.artist}</p>
+        `;
+
+        item.addEventListener("click", () => {
+            currentSong = index;
+            loadSong(currentSong);
+            displayPlaylist();
+            playSong();
+        });
+
+        playlist.appendChild(item);
+    });
 }
 
 // Play song
