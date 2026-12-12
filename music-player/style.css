@@ -13,11 +13,13 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
 }
 
 .player {
     background: #242438;
     width: 350px;
+    max-width: 100%;
     padding: 30px;
     border-radius: 20px;
     text-align: center;
@@ -62,6 +64,7 @@ h2 {
 #progress {
     flex: 1;
     cursor: pointer;
+    accent-color: #a855f7;
 }
 
 .controls {
@@ -98,7 +101,9 @@ button {
 #volume {
     width: 120px;
     cursor: pointer;
+    accent-color: #a855f7;
 }
+
 .playlist {
     margin-top: 30px;
     text-align: left;
